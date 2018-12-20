@@ -1,0 +1,38 @@
+压力测试
+Jmeter连接SqlServer数据库进行压力测试
+1、前提准备：先安装jdbc驱动
+2、驱动下载链接地址：http://pan.baidu.com/s/1bpDpjSr 密码：v6tn
+3、下载解压之后，讲sqljdbc4.jar放置jmeter的安装目录/lib下；复制之后重新启动jmeter；
+4、测试计划—配置驱动程序
+测试计划右下角，点击浏览，选择jdbc驱动
+ 
+5、添加线程组
+右击测试计划——添加——Thread——线程组
+ 
+6、添加配置元件JDBC Connection Configuration
+ 
+7、配置JDBC Connection Configuration
+ 
+需要配置的参数有：
+①	Variable Name：test  后续JDBC Request中也会用到这个值;
+②	Database URL：jdbc:sqlserver://192.168.1.1:8080;databaseName=DBname  (IP:端口号);
+③	JDBC Driver class：com.microsoft.sqlserver.jdbc.SQLServerDriver   (SqlServer固定写法，每个数据库的不一样);
+④	Username Password数据库的用户名和密码； 
+Database URL的构成参照表（jmeter的help中也有）见下：
+ 
+8、添加JDBC Request
+ 
+9、配置JDBC Request参数
+ 
+10、添加监听器
+ 
+11、运行，查看结果
+ 
+ 12、对查询条件进行压力测试
+线程组中线程数和循环都是1；
+选中JDBC Request右击插入上级——逻辑控制器——循环控制器
+ 
+设置循环控制器循环次数
+ 
+可以通过监控器——聚合报告，查看结果；
+
